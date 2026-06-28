@@ -1,0 +1,1187 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Resume</title>
+  
+  <!-- SEO Meta Tags -->
+  <meta name="description" content="Official portfolio of Mohd Sahil, an AI Engineer, ML Engineer, Data Analyst, and Business Analyst. Discover premium interactive projects, interactive terminal, resume, and experience timeline.">
+  <meta name="keywords" content="Mohd Sahil, AI Engineer, ML Engineer, Data Analyst, Business Analyst, Portfolio, Neo-Brutalist, SMVDU">
+  <meta name="author" content="Mohd Sahil">
+  
+  <!-- Open Graph / Facebook -->
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://sahilmohd-10.github.io/">
+  <meta property="og:title" content="Mohd Sahil | AI Engineer & Developer Portfolio">
+  <meta property="og:description" content="Official portfolio of Mohd Sahil, featuring interactive terminal, games, draggable skills, and premium project dashboards.">
+  <meta property="og:image" content="assets/avatar.png">
+
+  <!-- Twitter -->
+  <meta property="twitter:card" content="summary_large_image">
+  <meta property="twitter:url" content="https://sahilmohd-10.github.io/">
+  <meta property="twitter:title" content="Mohd Sahil | AI Engineer & Developer Portfolio">
+  <meta property="twitter:description" content="Official portfolio of Mohd Sahil, featuring interactive terminal, games, draggable skills, and premium project dashboards.">
+  <meta property="twitter:image" content="assets/avatar.png">
+
+  <!-- Favicon / Manifest -->
+  <link rel="icon" type="image/png" href="assets/avatar.png">
+  <link rel="manifest" href="manifest.json">
+  <meta name="theme-color" content="#111111">
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@400;700&family=Fira+Code:wght@400;700&family=Space+Grotesk:wght@400;700&family=Space+Mono:ital,wght@0,400;0,700;1,400;1,700&display=swap" rel="stylesheet">
+
+  <!-- Font Awesome -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" integrity="sha512-iecdLmaskl7CVkqkXNQ/ZH/XLlvWZOJyj7Yy7tcenmpD1ypASozpmT/E0iPtmFIB46ZmdtAc9eNBvH0H/ZpiBw==" crossorigin="anonymous" referrerpolicy="no-referrer" />
+
+  <!-- Leaflet CSS -->
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin=""/>
+
+  <!-- Custom Styles -->
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+
+
+  <!-- Noise Overlay for Magazine Texture -->
+  <div class="noise-overlay"></div>
+
+  <!-- Page Scroll Progress Indicator -->
+  <div id="scroll-progress-bar" class="scroll-progress-bar"></div>
+
+  <!-- Loading Animation Screen -->
+  <div id="loader-screen" class="loader-screen">
+    <div class="loader-content">
+      <div class="loader-logo">SAHIL.EXE</div>
+      <div class="loader-bar-container">
+        <div id="loader-progress" class="loader-progress"></div>
+      </div>
+      <div class="loader-status">Initializing System Components...</div>
+      <div class="loader-keys">Press <kbd class="kbd-key">Ctrl</kbd> + <kbd class="kbd-key">K</kbd> anywhere for Terminal Mode</div>
+    </div>
+  </div>
+
+  <!-- System Top Menu Bar -->
+  <header class="sys-header">
+    <div class="sys-logo">
+      <span class="sys-dot red-dot"></span>
+      <span class="sys-dot yellow-dot"></span>
+      <span class="sys-dot green-dot"></span>
+      <a href="#" class="sys-brand-title">ABOUT ME</a>
+    </div>
+    
+    <!-- Live Clock & Controls -->
+    <div class="sys-meta-controls">
+      <div class="sys-time-widget" id="sys-clock">12:00:00 PM</div>
+      
+      <!-- Audio Toggle -->
+      <button id="sys-sound-btn" class="sys-btn" aria-label="Toggle Sound Effects">
+        <i class="fa-solid fa-volume-xmark"></i> <span class="btn-text">SOUND: OFF</span>
+      </button>
+
+      <!-- Theme Switcher -->
+      <button id="sys-theme-btn" class="sys-btn" aria-label="Toggle Theme">
+        <i class="fa-solid fa-moon"></i> <span class="btn-text">MODE: LIGHT</span>
+      </button>
+
+      <!-- Terminal Quick Toggle -->
+      <button id="sys-terminal-btn" class="sys-btn highlight-btn" aria-label="Open System Terminal">
+        <i class="fa-solid fa-terminal"></i> <span class="btn-text">TERMINAL [Ctrl+K]</span>
+      </button>
+    </div>
+  </header>
+
+  <!-- Navigation Desktop Panel -->
+  <nav class="brutalist-nav">
+    <div class="nav-container">
+      <a href="#about" class="nav-link-btn">
+        <span class="nav-btn-inner">ABOUT</span>
+      </a>
+      <a href="#skills" class="nav-link-btn">
+        <span class="nav-btn-inner">SKILLS</span>
+      </a>
+      <a href="#projects" class="nav-link-btn">
+        <span class="nav-btn-inner">PROJECTS</span>
+      </a>
+      <a href="#experience" class="nav-link-btn">
+        <span class="nav-btn-inner">TIMELINE</span>
+      </a>
+      <a href="#github-section" class="nav-link-btn">
+        <span class="nav-btn-inner">GITHUB</span>
+      </a>
+      <a href="#resume-section" class="nav-link-btn">
+        <span class="nav-btn-inner">RESUME</span>
+      </a>
+      <a href="#certifications" class="nav-link-btn">
+        <span class="nav-btn-inner">CERTIFICATES</span>
+      </a>
+      <a href="#contact" class="nav-link-btn contact-nav-btn">
+        <span class="nav-btn-inner">HIRE ME</span>
+      </a>
+    </div>
+  </nav>
+
+  <!-- Interactive Terminal / Command Palette Overlay -->
+  <div id="terminal-modal" class="terminal-overlay-modal" aria-hidden="true" role="dialog">
+    <div class="terminal-window">
+      <!-- Title bar -->
+      <div class="terminal-titlebar">
+        <div class="titlebar-title"><i class="fa-solid fa-terminal"></i> sahil@smvdu:~ (Mohd Sahil Terminal)</div>
+        <div class="titlebar-controls">
+          <button id="terminal-clear-btn" class="title-action-btn" title="Clear console"><i class="fa-solid fa-trash-can"></i></button>
+          <button id="terminal-close-btn" class="title-action-btn close-action" aria-label="Close Terminal"><i class="fa-solid fa-xmark"></i></button>
+        </div>
+      </div>
+      <!-- Terminal Console Body -->
+      <div class="terminal-body" id="terminal-body">
+        <div class="terminal-welcome">
+          <pre class="terminal-ascii-art">
+███████  █████  ██   ██ ██ ██      
+██      ██   ██ ██   ██ ██ ██      
+███████ ███████ ███████ ██ ██      
+     ██ ██   ██ ██   ██ ██ ██      
+███████ ██   ██ ██   ██ ██ ███████ 
+          v2.0.0 [Build: 2026]
+          </pre>
+          <p>Welcome to Mohd Sahil's interactive command environment. Type <span class="term-hl">help</span> to view available operations, or <span class="term-hl">snake</span> to play the custom retro terminal game.</p>
+        </div>
+        
+        <div id="terminal-output"></div>
+
+        <!-- Terminal Command Prompt -->
+        <div class="terminal-prompt-line">
+          <span class="terminal-prompt-symbol">sahil@smvdu:~$</span>
+          <input type="text" id="terminal-input" autocomplete="off" autofocus aria-label="Terminal Command Input">
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <main class="main-content">
+    
+    <!-- HERO SECTION -->
+    <section id="hero" class="hero-section">
+      <div class="grid-bg"></div>
+      
+      <!-- Sticky notes scattered on Hero -->
+      <div class="hero-sticky-note note-1 rotate-right">
+        <span class="tape-sticker top-tape"></span>
+        <p class="note-caveat">🤖 AI Specialist</p>
+      </div>
+      <div class="hero-sticky-note note-2 rotate-left">
+        <span class="tape-sticker right-tape"></span>
+        <p class="note-caveat">📊 Data Ninja</p>
+      </div>
+
+      <div class="hero-content">
+        <!-- Floating SVGs / Interactive Doodles -->
+        <div class="floating-svg svg-star-1"><i class="fa-solid fa-star"></i></div>
+        <div class="floating-svg svg-cross-1"><i class="fa-solid fa-plus"></i></div>
+        <div class="floating-svg svg-circle-1"></div>
+        <div class="floating-svg svg-triangle-1"></div>
+
+        <div class="hero-text-grid">
+          <!-- Text Area -->
+          <div class="hero-intro">
+            <div class="badge-brutalist">HELLO WORLD, I'M</div>
+            <h1 class="hero-name" id="hero-name-reveal">Mohd Sahil</h1>
+            
+            <div class="hero-scramble-container">
+              <span class="static-txt">A Passionate </span>
+              <span id="hero-role-scramble" class="role-txt" data-roles="AI Engineer, ML Engineer, Data Analyst, Business Analyst">AI Engineer</span>
+            </div>
+
+            <p class="hero-desc">
+              Building next-gen intelligent algorithms, data visualizers, and state-of-the-art web architectures. Fusing neo-brutalist layouts with clean, optimized data science engineering.
+            </p>
+
+            <div class="hero-cta-group">
+              <a href="#projects" class="btn-brutalist primary-btn-yellow">
+                <span class="btn-face">VIEW PROJECTS <i class="fa-solid fa-arrow-right-long"></i></span>
+              </a>
+              <a href="assets/resume.pdf" download="Mohd_Sahil_Resume.pdf" class="btn-brutalist accent-btn-pink">
+                <span class="btn-face">GET RESUME <i class="fa-solid fa-download"></i></span>
+              </a>
+              <a href="#contact" class="btn-brutalist secondary-btn-cyan">
+                <span class="btn-face">HIRE ME <i class="fa-solid fa-paper-plane"></i></span>
+              </a>
+            </div>
+
+            <div class="hero-socials">
+              <a href="https://github.com/sahilmohd-10" target="_blank" rel="noopener" class="social-icon-btn" aria-label="GitHub">
+                <i class="fa-brands fa-github"></i>
+              </a>
+              <a href="https://linkedin.com/in/mohd-sahil" target="_blank" rel="noopener" class="social-icon-btn" aria-label="LinkedIn">
+                <i class="fa-brands fa-linkedin-in"></i>
+              </a>
+            </div>
+          </div>
+
+          <!-- Avatar Image Box -->
+          <div class="hero-avatar-box">
+            <div class="avatar-card-wrapper">
+              <div class="avatar-card-inner">
+                <span class="tape-sticker top-left-tape"></span>
+                <span class="tape-sticker bottom-right-tape"></span>
+                <img src="assets/profile.png" alt="Mohd Sahil Avatar Portrait" class="avatar-img" loading="eager">
+                <div class="avatar-status-tag">STATUS: OPEN TO OPPORTUNITIES</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+      
+      <!-- Torn paper transition divider -->
+      <div class="torn-paper-edge bottom-edge"></div>
+    </section>
+
+    <!-- ABOUT SECTION -->
+    <section id="about" class="about-section">
+      <div class="container">
+        
+        <div class="section-title-container">
+          <h2 class="section-title text-pink"><span class="title-bg">THE JOURNEY</span></h2>
+        </div>
+
+        <div class="about-grid">
+          
+          <!-- Introduction Card -->
+          <div class="about-card intro-card rotate-right">
+            <span class="card-pin"><i class="fa-solid fa-thumbtack"></i></span>
+            <h3>Hey there, Sahil here!</h3>
+            <p>I am a computer science engineer specializing in <span class="marker-highlight">Machine Learning, Artificial Intelligence, and Big Data Analytics</span>. I write clean, optimized, and performant systems that convert raw data into commercial insights.</p>
+            <p>During my engineering tenure at <span class="marker-highlight">Shri Mata Vaishno Devi University (SMVDU)</span>, I focused heavily on data structures, algorithmic design patterns, and advanced training strategies for deep networks, maintaining an overall <span class="marker-highlight">CGPA of 8.14</span>.</p>
+          </div>
+
+          <!-- Education Card -->
+          <div class="about-card education-card rotate-left">
+            <div class="card-tape-deco">TAPE</div>
+            <h3>Education & Credentials</h3>
+            <div class="edu-item">
+              <div class="edu-year">2023 - Present</div>
+              <h4 class="edu-title">B.Tech in Computer Science & Engineering</h4>
+              <p class="edu-inst">Shri Mata Vaishno Devi University (SMVDU), Katra</p>
+              <div class="edu-stat">Overall CGPA: <strong class="badge-cyan">8.14 / 10.00</strong></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Timeline Section -->
+        <h3 class="subsection-title" id="experience">Career Milestones</h3>
+        <div class="timeline-container">
+          <div class="timeline-line"></div>
+          
+          <!-- Timeline Entry 1 -->
+          <div class="timeline-card left-timeline reveal-on-scroll">
+            <div class="timeline-dot bg-yellow"></div>
+            <div class="timeline-card-content">
+              <div class="timeline-date">June 2026 - July 2026</div>
+              <h4>Data Analyst Intern</h4>
+              <p><strong>Primeor Solutions</strong> (Remote)</p>
+              <p>Visualized client datasets using Excel and Python (Pandas, Matplotlib, Seaborn) to uncover trends and support data-driven decision-making. Wrote optimized SQL queries to extract insights and build interactive Power BI dashboards.</p>
+            </div>
+          </div>
+
+          <!-- Timeline Entry 2 -->
+          <div class="timeline-card right-timeline reveal-on-scroll">
+            <div class="timeline-dot bg-pink"></div>
+            <div class="timeline-card-content">
+              <div class="timeline-date">March 2026 - June 2026</div>
+              <h4>Data Analyst - ML Prediction System</h4>
+              <p><strong>Freelance</strong> (Remote)</p>
+              <p>Collected laptop preference data via BeautifulSoup/Octoparse web scraping. Trained Random Forest classifiers and deployed Streamlit inference pipelines for PhD research studies.</p>
+            </div>
+          </div>
+        </div>
+
+      </div>
+      <div class="torn-paper-edge top-edge bg-green-transition"></div>
+    </section>
+
+    <!-- SKILLS SECTION -->
+    <section id="skills" class="skills-section">
+      <div class="container">
+        
+        <div class="section-title-container">
+          <h2 class="section-title text-green"><span class="title-bg">SKILL VAULT</span></h2>
+          <p class="section-subtitle">Click and drag these cards to organize your favorites! Double click to return them to the grid.</p>
+        </div>
+
+        <div class="draggable-skills-container" id="draggable-skills-zone">
+          
+          <!-- Category: Programming -->
+          <div class="skill-category-block" data-category="Programming">
+            <h3 class="category-header">Languages</h3>
+            <div class="skills-grid">
+              <div class="skill-card drag-card bg-yellow" data-skill="Python">
+                <div class="card-bar"><span></span><span></span></div>
+                <div class="skill-info"><i class="fa-brands fa-python"></i> Python</div>
+              </div>
+              <div class="skill-card drag-card bg-pink" data-skill="Java">
+                <div class="card-bar"><span></span><span></span></div>
+                <div class="skill-info"><i class="fa-brands fa-java"></i> Java</div>
+              </div>
+              <div class="skill-card drag-card bg-cyan" data-skill="C">
+                <div class="card-bar"><span></span><span></span></div>
+                <div class="skill-info"><i class="fa-solid fa-code"></i> C</div>
+              </div>
+              <div class="skill-card drag-card bg-green" data-skill="SQL">
+                <div class="card-bar"><span></span><span></span></div>
+                <div class="skill-info"><i class="fa-solid fa-database"></i> SQL</div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Category: Data Analysis & Viz -->
+          <div class="skill-category-block" data-category="Data">
+            <h3 class="category-header">Data & Visualization</h3>
+            <div class="skills-grid">
+              <div class="skill-card drag-card bg-pink" data-skill="Power BI">
+                <div class="card-bar"><span></span><span></span></div>
+                <div class="skill-info"><i class="fa-solid fa-chart-simple"></i> Power BI</div>
+              </div>
+              <div class="skill-card drag-card bg-cyan" data-skill="Excel">
+                <div class="card-bar"><span></span><span></span></div>
+                <div class="skill-info"><i class="fa-solid fa-file-excel"></i> Excel</div>
+              </div>
+              <div class="skill-card drag-card bg-green" data-skill="Matplotlib">
+                <div class="card-bar"><span></span><span></span></div>
+                <div class="skill-info"><i class="fa-solid fa-chart-line"></i> Matplotlib</div>
+              </div>
+              <div class="skill-card drag-card bg-yellow" data-skill="Seaborn">
+                <div class="card-bar"><span></span><span></span></div>
+                <div class="skill-info"><i class="fa-solid fa-chart-pie"></i> Seaborn</div>
+              </div>
+              <div class="skill-card drag-card bg-white" data-skill="Power Query">
+                <div class="card-bar"><span></span><span></span></div>
+                <div class="skill-info"><i class="fa-solid fa-filter"></i> Power Query</div>
+              </div>
+              <div class="skill-card drag-card bg-yellow" data-skill="DAX">
+                <div class="card-bar"><span></span><span></span></div>
+                <div class="skill-info"><i class="fa-solid fa-calculator"></i> DAX</div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Category: Databases -->
+          <div class="skill-category-block" data-category="Databases">
+            <h3 class="category-header">Databases</h3>
+            <div class="skills-grid">
+              <div class="skill-card drag-card bg-cyan" data-skill="MySQL">
+                <div class="card-bar"><span></span><span></span></div>
+                <div class="skill-info"><i class="fa-solid fa-cubes"></i> MySQL</div>
+              </div>
+              <div class="skill-card drag-card bg-green" data-skill="PostgreSQL">
+                <div class="card-bar"><span></span><span></span></div>
+                <div class="skill-info"><i class="fa-solid fa-leaf"></i> PostgreSQL</div>
+              </div>
+              <div class="skill-card drag-card bg-yellow" data-skill="SQLite">
+                <div class="card-bar"><span></span><span></span></div>
+                <div class="skill-info"><i class="fa-solid fa-table"></i> SQLite</div>
+              </div>
+              <div class="skill-card drag-card bg-white" data-skill="JDBC">
+                <div class="card-bar"><span></span><span></span></div>
+                <div class="skill-info"><i class="fa-solid fa-plug"></i> JDBC</div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Category: Machine Learning & AI -->
+          <div class="skill-category-block" data-category="ML-AI">
+            <h3 class="category-header">ML & AI Tools</h3>
+            <div class="skills-grid">
+              <div class="skill-card drag-card bg-yellow" data-skill="Scikit-learn">
+                <div class="card-bar"><span></span><span></span></div>
+                <div class="skill-info"><i class="fa-solid fa-gears"></i> Scikit-Learn</div>
+              </div>
+              <div class="skill-card drag-card bg-pink" data-skill="TensorFlow">
+                <div class="card-bar"><span></span><span></span></div>
+                <div class="skill-info"><i class="fa-solid fa-network-wired"></i> TensorFlow</div>
+              </div>
+              <div class="skill-card drag-card bg-cyan" data-skill="Pandas">
+                <div class="card-bar"><span></span><span></span></div>
+                <div class="skill-info"><i class="fa-solid fa-box-open"></i> Pandas</div>
+              </div>
+              <div class="skill-card drag-card bg-green" data-skill="NumPy">
+                <div class="card-bar"><span></span><span></span></div>
+                <div class="skill-info"><i class="fa-solid fa-calculator"></i> NumPy</div>
+              </div>
+              <div class="skill-card drag-card bg-white" data-skill="Groq API">
+                <div class="card-bar"><span></span><span></span></div>
+                <div class="skill-info"><i class="fa-solid fa-brain"></i> Groq API</div>
+              </div>
+              <div class="skill-card drag-card bg-yellow" data-skill="OpenRouter API">
+                <div class="card-bar"><span></span><span></span></div>
+                <div class="skill-info"><i class="fa-solid fa-wand-magic-sparkles"></i> OpenRouter API</div>
+              </div>
+              <div class="skill-card drag-card bg-pink" data-skill="Streamlit">
+                <div class="card-bar"><span></span><span></span></div>
+                <div class="skill-info"><i class="fa-solid fa-window-maximize"></i> Streamlit</div>
+              </div>
+            </div>
+          </div>
+
+        </div>
+
+      </div>
+    </section>
+
+    <!-- PROJECTS SECTION -->
+    <section id="projects" class="projects-section">
+      <div class="container">
+        
+        <div class="section-title-container">
+          <h2 class="section-title text-cyan"><span class="title-bg">PROJECTS IN FOCUS</span></h2>
+          <p class="section-subtitle">Real code builds representing ML pipelines, data analytical rigs, and full-stack modules.</p>
+        </div>
+
+        <div class="projects-grid">
+          
+          <!-- Project 1: PathForge -->
+          <div class="project-card tilt-card bg-yellow" id="project-pathforge">
+            <div class="project-card-header">
+              <span class="project-dot"></span>
+              <span class="project-name">PATHFORGE</span>
+            </div>
+            <div class="project-content">
+              <h3 class="proj-title">PathForge</h3>
+              <p class="proj-desc">Architected a full-stack career platform with student, recruiter, and admin dashboards, role-based JWT auth, and real-time chat via Socket.io. Integrated Groq API for resume analysis and career guidance.</p>
+              
+              <div class="proj-tags">
+                <span class="badge-white">TypeScript</span>
+                <span class="badge-white">React</span>
+                <span class="badge-white">Node.js</span>
+                <span class="badge-white">Socket.io</span>
+                <span class="badge-white">Groq API</span>
+              </div>
+              
+              <div class="proj-links">
+                <a href="https://github.com/sahilmohd-10/PathForge" target="_blank" rel="noopener" class="proj-link-btn" title="View Source Code"><i class="fa-brands fa-github"></i> Source</a>
+                <button class="proj-link-btn drawer-trigger" data-target="drawer-pathforge"><i class="fa-solid fa-circle-info"></i> Features</button>
+              </div>
+
+              <div class="project-drawer" id="drawer-pathforge">
+                <p class="drawer-header">Features <button class="drawer-close">&times;</button></p>
+                <ul>
+                  <li>Role-based dashboards (student/recruiter/admin) with JWT auth.</li>
+                  <li>Real-time chat messaging using Socket.io.</li>
+                  <li>Groq API integration for resume parsing and career guidance checks.</li>
+                  <li>Job listings, application tracking, and automated skills gap analysis.</li>
+                </ul>
+              </div>
+            </div>
+          </div>
+
+          <!-- Project 2: Library_Management_System -->
+          <div class="project-card tilt-card bg-white" id="project-library-mgmt">
+            <div class="project-card-header">
+              <span class="project-dot"></span>
+              <span class="project-name">LIBRARY SYSTEM</span>
+            </div>
+            <div class="project-content">
+              <h3 class="proj-title">Library Management System</h3>
+              <p class="proj-desc">Built a desktop library application featuring secure staff login and full CRUD book management backed by an SQLite database via JDBC. Designed a modular Java Swing GUI across 6 classes.</p>
+              
+              <div class="proj-tags">
+                <span class="badge-white">Java</span>
+                <span class="badge-white">Swing GUI</span>
+                <span class="badge-white">SQLite</span>
+                <span class="badge-white">JDBC</span>
+              </div>
+
+              <div class="proj-links">
+                <a href="https://github.com/sahilmohd-10/Library_Management_System" target="_blank" rel="noopener" class="proj-link-btn"><i class="fa-brands fa-github"></i> Source</a>
+                <button class="proj-link-btn drawer-trigger" data-target="drawer-library"><i class="fa-solid fa-circle-info"></i> Features</button>
+              </div>
+
+              <div class="project-drawer" id="drawer-library">
+                <p class="drawer-header">Features <button class="drawer-close">&times;</button></p>
+                <ul>
+                  <li>Secure staff login screen verification gates.</li>
+                  <li>Full CRUD operations on book inventory schemas.</li>
+                  <li>Modular Swing GUI across 6 classes with gradient styles.</li>
+                  <li>Table-driven inventory view for intuitive staff use.</li>
+                </ul>
+              </div>
+            </div>
+          </div>
+
+          <!-- Project 3: ML Prediction System -->
+          <div class="project-card tilt-card bg-pink" id="project-ml-prediction">
+            <div class="project-card-header">
+              <span class="project-dot"></span>
+              <span class="project-name">ML PREDICTION</span>
+            </div>
+            <div class="project-content">
+              <h3 class="proj-title">ML Prediction System</h3>
+              <p class="proj-desc">Freelance data analytics pipeline extracting laptop preference datasets via web scraping. Trains Random Forest classifiers and deploys an end-to-end inference page on Streamlit.</p>
+              
+              <div class="proj-tags">
+                <span class="badge-white">Python</span>
+                <span class="badge-white">BeautifulSoup</span>
+                <span class="badge-white">Random Forest</span>
+                <span class="badge-white">Streamlit</span>
+              </div>
+
+              <div class="proj-links">
+                <a href="https://github.com/sahilmohd-10/ML-Prediction-System-" target="_blank" rel="noopener" class="proj-link-btn"><i class="fa-brands fa-github"></i> Source</a>
+                <button class="proj-link-btn drawer-trigger" data-target="drawer-ml-prediction"><i class="fa-solid fa-circle-info"></i> Features</button>
+              </div>
+
+              <div class="project-drawer" id="drawer-ml-prediction">
+                <p class="drawer-header">Features <button class="drawer-close">&times;</button></p>
+                <ul>
+                  <li>Scrapes and structures multi-parameter preference variables.</li>
+                  <li>Preprocessing pipeline handling missing laptop entries.</li>
+                  <li>Random Forest classifier optimization for purchase recommendations.</li>
+                  <li>Responsive UI wrapper utilizing Streamlit dashboard frames.</li>
+                </ul>
+              </div>
+            </div>
+          </div>
+
+          <!-- Project 4: HR Analytics Attrition -->
+          <div class="project-card tilt-card bg-cyan" id="project-hr-attrition">
+            <div class="project-card-header">
+              <span class="project-dot"></span>
+              <span class="project-name">HR ANALYTICS</span>
+            </div>
+            <div class="project-content">
+              <h3 class="proj-title">HR Analytics Attrition</h3>
+              <p class="proj-desc">Employee attrition analysis dashboards built with Power BI and Python. Identifies critical risk variables and provides automated reports for workforce retention strategies.</p>
+              
+              <div class="proj-tags">
+                <span class="badge-white">Power BI</span>
+                <span class="badge-white">Python</span>
+                <span class="badge-white">SQL</span>
+                <span class="badge-white">Data Prep</span>
+              </div>
+
+              <div class="proj-links">
+                <a href="https://github.com/sahilmohd-10/HR-Analytics-Attrition" target="_blank" rel="noopener" class="proj-link-btn"><i class="fa-brands fa-github"></i> Source</a>
+                <button class="proj-link-btn drawer-trigger" data-target="drawer-hr-attrition"><i class="fa-solid fa-circle-info"></i> Features</button>
+              </div>
+
+              <div class="project-drawer" id="drawer-hr-attrition">
+                <p class="drawer-header">Features <button class="drawer-close">&times;</button></p>
+                <ul>
+                  <li>Cross-filtering analytical graphs mapping team distributions.</li>
+                  <li>Attrition driver coefficients computed using statsmodels in Python.</li>
+                  <li>Interactive data cleaning logic formatting multi-source payroll datasets.</li>
+                </ul>
+              </div>
+            </div>
+          </div>
+
+          <!-- Project 5: AI Tools Data Extraction -->
+          <div class="project-card tilt-card bg-green" id="project-ai-tools-extraction">
+            <div class="project-card-header">
+              <span class="project-dot"></span>
+              <span class="project-name">AI EXTRACTION</span>
+            </div>
+            <div class="project-content">
+              <h3 class="proj-title">AI Tools Data Extraction</h3>
+              <p class="proj-desc">Web scraping data pipeline extracting, cleaning, and structuring pricing and API capabilities of 1000+ AI tools to construct optimized database listings.</p>
+              
+              <div class="proj-tags">
+                <span class="badge-white">Python</span>
+                <span class="badge-white">Scraping</span>
+                <span class="badge-white">BeautifulSoup</span>
+                <span class="badge-white">Pandas</span>
+              </div>
+
+              <div class="proj-links">
+                <a href="https://github.com/sahilmohd-10/ai-tools-data-extraction" target="_blank" rel="noopener" class="proj-link-btn"><i class="fa-brands fa-github"></i> Source</a>
+                <button class="proj-link-btn drawer-trigger" data-target="drawer-ai-tools-extraction"><i class="fa-solid fa-circle-info"></i> Features</button>
+              </div>
+
+              <div class="project-drawer" id="drawer-ai-tools-extraction">
+                <p class="drawer-header">Features <button class="drawer-close">&times;</button></p>
+                <ul>
+                  <li>Scraping scripts built using requests and BeautifulSoup pipelines.</li>
+                  <li>Pandas formatting script filters duplicates and empty API paths.</li>
+                  <li>Structured exports available in CSV and database formats.</li>
+                </ul>
+              </div>
+            </div>
+          </div>
+
+          <!-- Project 6: Trader Behavioral Analysis -->
+          <div class="project-card tilt-card bg-yellow" id="project-trader-behavioral">
+            <div class="project-card-header">
+              <span class="project-dot"></span>
+              <span class="project-name">TRADER BEHAVIOR</span>
+            </div>
+            <div class="project-content">
+              <h3 class="proj-title">Trader Behavioral Analysis</h3>
+              <p class="proj-desc">Analyzes the 'Sentiment Gap' in financial markets, exploring how emotions (Fear & Greed index) influence trading performance across a massive log of 211,224 transactions.</p>
+              
+              <div class="proj-tags">
+                <span class="badge-white">Jupyter</span>
+                <span class="badge-white">Python</span>
+                <span class="badge-white">Data Analytics</span>
+                <span class="badge-white">Seaborn</span>
+              </div>
+
+              <div class="proj-links">
+                <a href="https://github.com/sahilmohd-10/Trader-Behavioral-Analysis-Sentiment-vs.-Performance" target="_blank" rel="noopener" class="proj-link-btn"><i class="fa-brands fa-github"></i> Source</a>
+                <button class="proj-link-btn drawer-trigger" data-target="drawer-trader-behavioral"><i class="fa-solid fa-circle-info"></i> Features</button>
+              </div>
+
+              <div class="project-drawer" id="drawer-trader-behavioral">
+                <p class="drawer-header">Features <button class="drawer-close">&times;</button></p>
+                <ul>
+                  <li>Classifies distinct trader archetypes based on risk tolerance patterns.</li>
+                  <li>Aggregates historical index metrics with live trading balances.</li>
+                  <li>High-fidelity statistical analysis on emotional market reactions.</li>
+                </ul>
+              </div>
+            </div>
+          </div>
+
+          <!-- Project 7: Customer Behavior Analysis -->
+          <div class="project-card tilt-card bg-white" id="project-customer-behavioral">
+            <div class="project-card-header">
+              <span class="project-dot"></span>
+              <span class="project-name">CUSTOMER BEHAVIOR</span>
+            </div>
+            <div class="project-content">
+              <h3 class="proj-title">Customer Behavior Analysis</h3>
+              <p class="proj-desc">Specialized data science pipeline performing RFM segmentations, K-Means clustering, and visual dashboard cohort analytics on retail datasets.</p>
+              
+              <div class="proj-tags">
+                <span class="badge-white">Python</span>
+                <span class="badge-white">SQL</span>
+                <span class="badge-white">Power BI</span>
+                <span class="badge-white">Scikit-learn</span>
+              </div>
+
+              <div class="proj-links">
+                <a href="https://github.com/sahilmohd-10/customer_behavior_analysis" target="_blank" rel="noopener" class="proj-link-btn"><i class="fa-brands fa-github"></i> Source</a>
+                <button class="proj-link-btn drawer-trigger" data-target="drawer-customer-behavioral"><i class="fa-solid fa-circle-info"></i> Features</button>
+              </div>
+
+              <div class="project-drawer" id="drawer-customer-behavioral">
+                <p class="drawer-header">Features <button class="drawer-close">&times;</button></p>
+                <ul>
+                  <li>Customer metrics computed via SQL aggregate queries.</li>
+                  <li>K-Means silhouette analysis optimization curves.</li>
+                  <li>Responsive Power BI layout dashboard mapping cluster distributions.</li>
+                </ul>
+              </div>
+            </div>
+          </div>
+
+          <!-- Project 8: Reflection Tree Assignment -->
+          <div class="project-card tilt-card bg-cyan" id="project-reflection-tree">
+            <div class="project-card-header">
+              <span class="project-dot"></span>
+              <span class="project-name">REFLECTION TREE</span>
+            </div>
+            <div class="project-content">
+              <h3 class="proj-title">Reflection Tree</h3>
+              <p class="proj-desc">A single-file interactive self-assessment daily tool utilizing a deterministic decision tree across choice axes (locus of control, entitlement, self-altruism).</p>
+              
+              <div class="proj-tags">
+                <span class="badge-white">HTML</span>
+                <span class="badge-white">CSS</span>
+                <span class="badge-white">JavaScript</span>
+                <span class="badge-white">Algorithms</span>
+              </div>
+
+              <div class="proj-links">
+                <a href="https://github.com/sahilmohd-10/reflection-tree-assignment" target="_blank" rel="noopener" class="proj-link-btn"><i class="fa-brands fa-github"></i> Source</a>
+                <button class="proj-link-btn drawer-trigger" data-target="drawer-reflection-tree"><i class="fa-solid fa-circle-info"></i> Features</button>
+              </div>
+
+              <div class="project-drawer" id="drawer-reflection-tree">
+                <p class="drawer-header">Features <button class="drawer-close">&times;</button></p>
+                <ul>
+                  <li>Interactive choice paths rendered in plain single-file CSS/HTML.</li>
+                  <li>No external script libraries or database requirements.</li>
+                  <li>Fully automated path summaries on self-assessment.</li>
+                </ul>
+              </div>
+            </div>
+          </div>
+
+        </div>
+
+      </div>
+    </section>
+
+
+
+    <!-- GITHUB METRICS SECTION -->
+    <section id="github-section" class="github-section">
+      <div class="container">
+        
+        <div class="section-title-container">
+          <h2 class="section-title text-green"><span class="title-bg">GITHUB METRICS</span></h2>
+          <p class="section-subtitle">Dynamically fetched stats straight from sahilmohd-10 profile.</p>
+        </div>
+
+        <div class="github-dashboard">
+          
+          <!-- Left side: Stats summary -->
+          <div class="github-stats-panel bg-yellow">
+            <h3>sahilmohd-10</h3>
+            <p id="github-bio" class="git-bio">AI Engineer • Data Analyst • Full Stack Developer</p>
+            
+            <div class="git-stats-grid">
+              <div class="git-stat-box">
+                <span class="git-val" id="git-followers">--</span>
+                <span class="git-lbl">Followers</span>
+              </div>
+              <div class="git-stat-box">
+                <span class="git-val" id="git-repos">--</span>
+                <span class="git-lbl">Repositories</span>
+              </div>
+              <div class="git-stat-box">
+                <span class="git-val" id="git-stars">--</span>
+                <span class="git-lbl">Stars</span>
+              </div>
+            </div>
+            
+            <a href="https://github.com/sahilmohd-10" target="_blank" rel="noopener" class="btn-brutalist btn-dark-theme-brutalist w-full text-center">
+              <span class="btn-face"><i class="fa-brands fa-github"></i> EXPLORE PROFILE</span>
+            </a>
+          </div>
+
+          <!-- Right side: Recent Projects List -->
+          <div class="github-heatmap-panel bg-white">
+            <h5>Recent GitHub Activities</h5>
+            <div class="github-recent-repos" id="git-recent-repos-container" style="margin-top: 0;">
+              <ul class="repo-list" id="github-repo-list">
+                <li>
+                  <a href="https://github.com/sahilmohd-10/PathForge" target="_blank" rel="noopener">PathForge</a>
+                  <span class="badge-cyan">TypeScript</span>
+                </li>
+                <li>
+                  <a href="https://github.com/sahilmohd-10/customer_behavior_analysis" target="_blank" rel="noopener">customer_behavior_analysis</a>
+                  <span class="badge-pink">Python</span>
+                </li>
+                <li>
+                  <a href="https://github.com/sahilmohd-10/Trader-Behavioral-Analysis-Sentiment-vs.-Performance" target="_blank" rel="noopener">Trader-Behavioral-Analysis</a>
+                  <span class="badge-yellow">Python</span>
+                </li>
+              </ul>
+            </div>
+          </div>
+
+        </div>
+
+      </div>
+    </section>
+
+    <!-- RESUME INTERACTIVE SECTION -->
+    <section id="resume-section" class="resume-section">
+      <div class="container">
+        
+        <div class="section-title-container">
+          <h2 class="section-title text-pink"><span class="title-bg">RESUME SCANNER</span></h2>
+          <p class="section-subtitle">A dynamic interactive booklet viewer and ATS Score compatibility auditor.</p>
+        </div>
+
+        <div class="resume-interactive-grid">
+          
+          <!-- Left: Full Resume Document View / HTML View -->
+          <div class="resume-document-container bg-white">
+            <!-- Header bar with view toggles and download button -->
+            <div class="resume-doc-header">
+              <div class="view-toggles">
+                <button id="btn-view-text" class="doc-toggle-btn active" title="Show interactive text version"><i class="fa-solid fa-file-lines"></i> Interactive HTML</button>
+                <button id="btn-view-doc" class="doc-toggle-btn" title="Show original PDF document"><i class="fa-solid fa-file-pdf"></i> PDF Viewer</button>
+              </div>
+              <a href="assets/resume.pdf" download="Mohd_Sahil_Resume.pdf" class="btn-brutalist accent-btn-pink btn-small-download">
+                <span class="btn-face"><i class="fa-solid fa-download"></i> PDF</span>
+              </a>
+            </div>
+
+            <!-- Scrollable document sheet area -->
+            <div class="resume-doc-sheet-wrap">
+              <!-- Text/HTML version of the resume -->
+              <div id="resume-text-view" class="resume-sheet-content active">
+                <div class="resume-sheet-header">
+                  <h2>Mohd Sahil</h2>
+                  <p class="contact-info-row">
+                    <span><i class="fa-solid fa-phone"></i> +91-6386241847</span> | 
+                    <span><i class="fa-solid fa-envelope"></i> sahilmohammad512@gmail.com</span> | 
+                    <span><i class="fa-brands fa-linkedin"></i> linkedin.com/in/mohd-sahil</span> | 
+                    <span><i class="fa-brands fa-github"></i> github.com/sahilmohd-10</span>
+                  </p>
+                </div>
+
+                <div class="resume-sheet-section">
+                  <h3>EDUCATION</h3>
+                  <div class="resume-sheet-item">
+                    <div class="item-meta">
+                      <strong>Shri Mata Vaishno Devi University, Katra</strong>
+                      <span class="item-date">2023 - Present</span>
+                    </div>
+                    <div class="item-sub">
+                      <span>B.Tech in Computer Science & Engineering</span>
+                      <span>CGPA: 8.14 / 10</span>
+                    </div>
+                  </div>
+                </div>
+
+                <div class="resume-sheet-section">
+                  <h3>EXPERIENCE</h3>
+                  <div class="resume-sheet-item">
+                    <div class="item-meta">
+                      <strong>Data Analyst Intern</strong> | <span>Primeor Solutions (Remote)</span>
+                      <span class="item-date">June 2026 - July 2026</span>
+                    </div>
+                    <ul>
+                      <li>Visualized client datasets using Excel and Python (Pandas, Matplotlib, Seaborn) to uncover trends and support data-driven decision-making.</li>
+                      <li>Wrote optimized SQL queries to extract business insights from relational databases and communicated findings through interactive Power BI dashboards.</li>
+                    </ul>
+                  </div>
+                  <div class="resume-sheet-item">
+                    <div class="item-meta">
+                      <strong>Data Analyst - ML Prediction System</strong> | <span>Freelance (Remote)</span>
+                      <span class="item-date">March 2026 - June 2026</span>
+                    </div>
+                    <ul>
+                      <li>Manually collected laptop preference data (GPU, CPU, RAM, SSD, Battery) via web scraping using BeautifulSoup and Octoparse.</li>
+                      <li>Preprocessed and trained a Random Forest classifier for purchase-suitability prediction.</li>
+                      <li>Deployed the end-to-end inference pipeline via Streamlit, enabling real-time recommendations for a PhD researcher's study.</li>
+                    </ul>
+                  </div>
+                </div>
+
+                <div class="resume-sheet-section">
+                  <h3>PROJECTS</h3>
+                  <div class="resume-sheet-item">
+                    <div class="item-meta">
+                      <strong>Library Management System</strong> | <span>Java, Swing, SQLite, JDBC</span>
+                      <span class="item-date">2025</span>
+                    </div>
+                    <ul>
+                      <li>Team Lead: Built a desktop library app featuring secure staff login and full CRUD book management backed by an SQLite database via JDBC.</li>
+                      <li>Designed a modular Swing GUI across 6 classes with gradient UI and a table-driven inventory view for intuitive staff use.</li>
+                    </ul>
+                  </div>
+                  <div class="resume-sheet-item">
+                    <div class="item-meta">
+                      <strong>PathForge - AI Career Navigator</strong> | <span>React 19, Node.js, Express, Socket.io, SQLite, API</span>
+                      <span class="item-date">2026</span>
+                    </div>
+                    <ul>
+                      <li>Team Lead: Architected a full-stack career platform with role-based dashboards (student/recruiter/admin), JWT auth, and real-time chat via Socket.io.</li>
+                      <li>Integrated Groq API for resume analysis and career guidance; built job listings, application tracking, and skills gap analysis in a unified system.</li>
+                    </ul>
+                  </div>
+                </div>
+
+                <div class="resume-sheet-section">
+                  <h3>TECHNICAL SKILLS</h3>
+                  <div class="skills-block">
+                    <p><strong>Languages:</strong> C, Java, Python, SQL</p>
+                    <p><strong>Data Analysis:</strong> Pandas, NumPy, Data Cleaning, EDA, Feature Engineering, DAX, Statistics</p>
+                    <p><strong>Visualization:</strong> Power BI, Matplotlib, Seaborn, Excel, Power Query</p>
+                    <p><strong>Databases:</strong> MySQL, PostgreSQL</p>
+                    <p><strong>AI & ML:</strong> Predictive Modeling, Random Forest, Deep Learning, Business Storytelling</p>
+                    <p><strong>Tools:</strong> Git, GitHub, VS Code, PyCharm, Streamlit</p>
+                  </div>
+                </div>
+
+                <div class="resume-sheet-section">
+                  <h3>CERTIFICATIONS & RESPONSIBILITIES</h3>
+                  <ul class="cert-list">
+                    <li>Data Science and Analysis - Internshala Trainings</li>
+                    <li>Data Analytics Essentials - Coursera (IBM)</li>
+                    <li>AWS Foundation Course - Amazon Web Services</li>
+                    <li>Python Intermediate - Sololearn</li>
+                    <li>GenAI Powered Data Analytics Job Simulation - Tata (Forage)</li>
+                    <li>Data Analytics Job Simulation - Deloitte (Forage)</li>
+                    <li>Member, Board of Professional Activities, SMVDU</li>
+                  </ul>
+                </div>
+              </div>
+
+              <!-- PDF embed / Image version of the resume -->
+              <div id="resume-doc-view" class="resume-sheet-content">
+                <object data="assets/resume.pdf" type="application/pdf" class="resume-iframe-viewer" width="100%" height="550px">
+                  <img src="assets/resume.png" alt="Mohd Sahil Resume Image" onerror="this.style.display='none';" />
+                  <p>Your browser does not support PDF embedding. You can <a href="assets/resume.pdf">click here to download the PDF file.</a></p>
+                </object>
+              </div>
+            </div>
+          </div>
+
+          <!-- Right: ATS Scan simulator -->
+          <div class="resume-ats-scanner bg-cyan">
+            <span class="scanner-header"><i class="fa-solid fa-sliders"></i> ATS COMPATIBILITY SIMULATOR</span>
+            <p>Select target keywords to run an automated audit scan on Mohd Sahil's resume content:</p>
+            
+            <div class="ats-keyword-selector">
+              <label class="ats-checkbox-label">
+                <input type="checkbox" class="ats-keyword-chk" value="Python" checked>
+                <span class="chk-custom">Python</span>
+              </label>
+              <label class="ats-checkbox-label">
+                <input type="checkbox" class="ats-keyword-chk" value="Machine Learning" checked>
+                <span class="chk-custom">Machine Learning</span>
+              </label>
+              <label class="ats-checkbox-label">
+                <input type="checkbox" class="ats-keyword-chk" value="SQL" checked>
+                <span class="chk-custom">SQL</span>
+              </label>
+              <label class="ats-checkbox-label">
+                <input type="checkbox" class="ats-keyword-chk" value="React" checked>
+                <span class="chk-custom">React</span>
+              </label>
+              <label class="ats-checkbox-label">
+                <input type="checkbox" class="ats-keyword-chk" value="LLMs">
+                <span class="chk-custom">LLMs / Prompt Eng.</span>
+              </label>
+              <label class="ats-checkbox-label">
+                <input type="checkbox" class="ats-keyword-chk" value="Power BI">
+                <span class="chk-custom">Power BI / Tableau</span>
+              </label>
+              <label class="ats-checkbox-label">
+                <input type="checkbox" class="ats-keyword-chk" value="Java">
+                <span class="chk-custom">Java</span>
+              </label>
+            </div>
+
+            <button id="run-ats-scan-btn" class="btn-brutalist primary-btn-yellow w-full">
+              <span class="btn-face"><i class="fa-solid fa-qrcode"></i> RUN RESUME ATS AUDIT</span>
+            </button>
+
+            <!-- Progress Meter -->
+            <div class="ats-result-container hidden" id="ats-result-container">
+              <div class="ats-gauge-track">
+                <div class="ats-gauge-fill" id="ats-gauge-fill"></div>
+              </div>
+              <div class="ats-score-text">ATS MATCH SCORE: <span id="ats-score-val">0%</span></div>
+              <p id="ats-score-feedback" class="ats-feedback-txt">Calculating compatibility index...</p>
+            </div>
+
+          </div>
+
+        </div>
+
+      </div>
+    </section>
+
+    <!-- CERTIFICATIONS SECTION -->
+    <section id="certifications" class="certifications-section">
+      <div class="torn-paper-edge top-edge bg-pink-transition"></div>
+      
+      <div class="container">
+        <div class="section-title-container">
+          <h2 class="section-title text-pink"><span class="title-bg">BADGES & CERTIFICATIONS</span></h2>
+          <p class="section-subtitle">Verified training courses, technical credentials, and professional industry simulations.</p>
+        </div>
+
+        <div class="certs-grid">
+          
+          <!-- Cert 1: Internshala -->
+          <div class="cert-card tilt-card bg-yellow">
+            <div class="cert-icon"><i class="fa-solid fa-graduation-cap"></i></div>
+            <div class="cert-content">
+              <span class="cert-org">Internshala Trainings</span>
+              <h3 class="cert-title">Data Science & Analysis</h3>
+              <p class="cert-desc">Comprehensive training covering statistical analysis, predictive modeling, and data manipulation techniques.</p>
+            </div>
+            <div class="cert-footer">
+              <span class="badge-black">Verified Credential</span>
+            </div>
+          </div>
+
+          <!-- Cert 2: IBM Coursera -->
+          <div class="cert-card tilt-card bg-pink">
+            <div class="cert-icon"><i class="fa-solid fa-award"></i></div>
+            <div class="cert-content">
+              <span class="cert-org">IBM | Coursera</span>
+              <h3 class="cert-title">Data Analytics Essentials</h3>
+              <p class="cert-desc">Foundational principles of data analysis, data ecosystems, and Excel-based analytical methodologies.</p>
+            </div>
+            <div class="cert-footer">
+              <span class="badge-black">Verified Credential</span>
+            </div>
+          </div>
+
+          <!-- Cert 3: AWS -->
+          <div class="cert-card tilt-card bg-cyan">
+            <div class="cert-icon"><i class="fa-brands fa-aws"></i></div>
+            <div class="cert-content">
+              <span class="cert-org">Amazon Web Services</span>
+              <h3 class="cert-title">AWS Foundation Course</h3>
+              <p class="cert-desc">Core cloud concepts, security, architecture pricing, and services overview within the AWS ecosystem.</p>
+            </div>
+            <div class="cert-footer">
+              <span class="badge-black">Cloud Practitioner</span>
+            </div>
+          </div>
+
+          <!-- Cert 4: Sololearn -->
+          <div class="cert-card tilt-card bg-green">
+            <div class="cert-icon"><i class="fa-brands fa-python"></i></div>
+            <div class="cert-content">
+              <span class="cert-org">Sololearn</span>
+              <h3 class="cert-title">Python Intermediate</h3>
+              <p class="cert-desc">Object-oriented programming, file operations, functional paradigms, and advanced core syntax structures.</p>
+            </div>
+            <div class="cert-footer">
+              <span class="badge-black">Core Programming</span>
+            </div>
+          </div>
+
+          <!-- Cert 5: Tata Forage -->
+          <div class="cert-card tilt-card bg-white">
+            <div class="cert-icon"><i class="fa-solid fa-network-wired"></i></div>
+            <div class="cert-content">
+              <span class="cert-org">Tata Group | Forage</span>
+              <h3 class="cert-title">GenAI Powered Data Analytics</h3>
+              <p class="cert-desc">Virtual simulation implementing generative AI models to parse data streams and formulate business intelligence decks.</p>
+            </div>
+            <div class="cert-footer">
+              <span class="badge-black">Job Simulation</span>
+            </div>
+          </div>
+
+          <!-- Cert 6: Deloitte Forage -->
+          <div class="cert-card tilt-card bg-yellow">
+            <div class="cert-icon"><i class="fa-solid fa-chart-pie"></i></div>
+            <div class="cert-content">
+              <span class="cert-org">Deloitte | Forage</span>
+              <h3 class="cert-title">Data Analytics Job Simulation</h3>
+              <p class="cert-desc">Simulated consulting tasks in data visualization, analysis plan structuring, and executive presentation design.</p>
+            </div>
+            <div class="cert-footer">
+              <span class="badge-black">Job Simulation</span>
+            </div>
+          </div>
+
+          <!-- Cert 7: BPA SMVDU -->
+          <div class="cert-card tilt-card bg-pink">
+            <div class="cert-icon"><i class="fa-solid fa-people-group"></i></div>
+            <div class="cert-content">
+              <span class="cert-org">SMVDU Campus</span>
+              <h3 class="cert-title">Board of Professional Activities</h3>
+              <p class="cert-desc">Elected member coordinating tech events, academic workshops, and student programming club activities.</p>
+            </div>
+            <div class="cert-footer">
+              <span class="badge-black">Leadership Role</span>
+            </div>
+          </div>
+
+        </div>
+      </div>
+      <div class="torn-paper-edge bottom-edge bg-yellow-transition"></div>
+    </section>
+
+    <!-- CONTACT SECTION -->
+    <section id="contact" class="contact-section">
+      <div class="torn-paper-edge top-edge bg-yellow-transition"></div>
+      
+      <div class="container">
+        <div class="section-title-container">
+          <h2 class="section-title text-yellow"><span class="title-bg">GET IN TOUCH</span></h2>
+          <p class="section-subtitle">Drop a message to collaborate on analytics projects, web builds, or machine learning pipelines.</p>
+        </div>
+
+        <div class="contact-grid">
+          
+          <!-- Postcard Form Envelope style -->
+          <div class="contact-envelope bg-white">
+            <span class="stamp-box"><span class="stamp-inner">SMVDU</span></span>
+            
+            <form id="contact-form" class="postcard-form" action="#" method="POST">
+              <div class="input-brutalist-group">
+                <label for="contact-name">My Name Is</label>
+                <input type="text" id="contact-name" name="name" required placeholder="John Doe">
+              </div>
+              
+              <div class="input-brutalist-group">
+                <label for="contact-email">Reach Me At</label>
+                <input type="email" id="contact-email" name="email" required placeholder="john@example.com">
+              </div>
+
+              <div class="input-brutalist-group">
+                <label for="contact-message">The Message</label>
+                <textarea id="contact-message" name="message" required placeholder="Hey Sahil, let's build something..."></textarea>
+              </div>
+
+              <button type="submit" class="btn-brutalist primary-btn-yellow w-full" id="contact-send-btn">
+                <span class="btn-face"><i class="fa-solid fa-paper-plane"></i> SEND POSTCARD</span>
+              </button>
+            </form>
+
+            <div id="form-success-banner" class="form-success-banner hidden">
+              <h4>🚀 MESSAGE TRANSMITTED!</h4>
+              <p>Your packet has been routed successfully. Sahil will get back to you shortly.</p>
+            </div>
+          </div>
+
+          <!-- Contact info details and Leaflet Map -->
+          <div class="contact-details-map bg-pink">
+            <div class="details-top">
+              <h3>Mohd Sahil</h3>
+              <p><i class="fa-solid fa-phone"></i> +91-6386241847</p>
+              <p><i class="fa-solid fa-envelope"></i> <a href="mailto:sahilmohammad512@gmail.com">sahilmohammad512@gmail.com</a></p>
+              <p><i class="fa-brands fa-linkedin-in"></i> <a href="https://linkedin.com/in/mohd-sahil" target="_blank" rel="noopener">linkedin.com/in/mohd-sahil</a></p>
+              <p><i class="fa-solid fa-map-pin"></i> Shri Mata Vaishno Devi University, Katra, Jammu & Kashmir, India</p>
+            </div>
+            
+            <!-- Map Container -->
+            <div class="map-window">
+              <div class="map-window-header">
+                <span class="map-dot"></span>
+                <span>LIVE LOCATION</span>
+              </div>
+              <div id="map-element" class="leaflet-map-element"></div>
+            </div>
+          </div>
+
+        </div>
+
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Footnotes Footer -->
+  <footer class="brutalist-footer">
+    <div class="footer-container">
+      <div class="footer-brand">
+        <h4 class="brand-h">MOHD SAHIL</h4>
+        <p>AI Engineer • ML Engineer • Data Analyst • Business Analyst • SMVDU CSE Graduate</p>
+      </div>
+      <div class="footer-shortcuts">
+        <p class="shortcuts-desc"><kbd class="kbd-key">Ctrl</kbd> + <kbd class="kbd-key">K</kbd> to toggle Command Terminal</p>
+        <p class="shortcuts-desc">Press <kbd class="kbd-key">Esc</kbd> to exit terminal overlays</p>
+      </div>
+      <div class="footer-copyright">
+        <p>&copy; 2026 Mohd Sahil. Designed dynamically with Neo-Brutalist parameters.</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Script Libraries -->
+  <!-- Leaflet Map JS -->
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin=""></script>
+  
+  <!-- GSAP Core -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js"></script>
+
+  <!-- Lenis for Smooth Scroll -->
+  <script src="https://cdn.jsdelivr.net/gh/studio-freight/lenis@1.0.19/bundled/lenis.min.js"></script>
+
+  <!-- Canvas Confetti for Achievements -->
+  <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+
+  <!-- Custom Logic Scripts -->
+  <script src="script.js"></script>
+
+</body>
+</html>

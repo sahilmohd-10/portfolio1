@@ -1,0 +1,92 @@
+%PDF-1.4
+1 0 obj
+<< /Type /Catalog /Pages 2 0 R >>
+endobj
+2 0 obj
+<< /Type /Pages /Kids [3 0 R] /Count 1 >>
+endobj
+3 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595.275 841.889] /Contents 4 0 R /Resources << /Font << /F1 5 0 R >> >> >>
+endobj
+4 0 obj
+<< /Length 1100 >>
+stream
+BT
+/F1 22 Tf
+50 780 Td
+(MOHD SAHIL) Tj
+0 -25 Td
+/F1 10 Tf
+(sahilmohammad512@gmail.com | +91-6386241847) Tj
+0 -15 Td
+(github.com/sahilmohd-10 | linkedin.com/in/mohd-sahil) Tj
+0 -30 Td
+/F1 14 Tf
+(EDUCATION) Tj
+0 -20 Td
+/F1 11 Tf
+(Shri Mata Vaishno Devi University, Katra) Tj
+0 -15 Td
+/F1 10 Tf
+(B.Tech in Computer Science & Engineering | 2023 - Present | CGPA: 8.14 / 10.00) Tj
+0 -30 Td
+/F1 14 Tf
+(EXPERIENCE) Tj
+0 -20 Td
+/F1 11 Tf
+(Data Analyst Intern - Primeor Solutions | June 2026 - July 2026) Tj
+0 -15 Td
+/F1 10 Tf
+(- Visualized client datasets using Excel and Python (Pandas, Matplotlib, Seaborn).) Tj
+0 -13 Td
+(- Wrote optimized SQL queries for interactive Power BI dashboards.) Tj
+0 -22 Td
+/F1 11 Tf
+(Data Analyst (Freelance) - ML Prediction System | March 2026 - June 2026) Tj
+0 -15 Td
+/F1 10 Tf
+(- Scraping laptop preference data via BeautifulSoup. Trained Random Forest classifiers.) Tj
+0 -13 Td
+(- Deployed end-to-end inference pipelines via Streamlit for a PhD researcher's study.) Tj
+0 -30 Td
+/F1 14 Tf
+(PROJECTS) Tj
+0 -20 Td
+/F1 11 Tf
+(PathForge - AI Career Navigator | 2026) Tj
+0 -15 Td
+/F1 10 Tf
+(- React, Node, Express, Socket.io. Groq and OpenRouter resume scans and career guidance.) Tj
+0 -22 Td
+/F1 11 Tf
+(Library Management System | 2025) Tj
+0 -15 Td
+/F1 10 Tf
+(- Java, Swing GUI across 6 classes, SQLite database via JDBC.) Tj
+0 -30 Td
+/F1 14 Tf
+(TECHNICAL SKILLS) Tj
+0 -20 Td
+/F1 10 Tf
+(Languages: Python, Java, C, SQL | Databases: MySQL, PostgreSQL, SQLite, JDBC) Tj
+0 -15 Td
+(Data & ML: Scikit-learn, TensorFlow, Pandas, NumPy, Power BI, Excel, Matplotlib, Streamlit) Tj
+ET
+endstream
+endobj
+5 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica >>
+endobj
+xref
+0 6
+0000000000 65535 f 
+0000000009 00000 n 
+0000000056 00000 n 
+0000000111 00000 n 
+0000000244 00000 n 
+0000001397 00000 n 
+trailer
+<< /Size 6 /Root 1 0 R >>
+startxref
+1480
+%%EOF

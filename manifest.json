@@ -1,0 +1,15 @@
+{
+  "short_name": "Sahil Portfolio",
+  "name": "Mohd Sahil | AI Engineer & Developer Portfolio",
+  "icons": [
+    {
+      "src": "assets/avatar.png",
+      "type": "image/png",
+      "sizes": "512x512"
+    }
+  ],
+  "start_url": ".",
+  "background_color": "#FFD93D",
+  "theme_color": "#111111",
+  "display": "standalone"
+}

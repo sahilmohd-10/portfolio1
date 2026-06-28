@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://sahilmohd-10.github.io/sitemap.xml
